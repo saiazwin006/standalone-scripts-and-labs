@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ulla varavuom</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f2f2f2;
+            text-align:center;
+            margin:0;
+            padding:20px;
+        }
+
+        h1{
+            color:#0d47a1;
+        }
+
+        button{
+            background:#0d47a1;
+            color:white;
+            padding:10px 20px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            margin:10px;
+        }
+
+        button:hover{
+            background:#1565c0;
+        }
+
+        #location{
+            margin-top:20px;
+            padding:15px;
+            background:white;
+            width:70%;
+            margin-left:auto;
+            margin-right:auto;
+            border-radius:8px;
+            box-shadow:0 0 10px lightgray;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>AZSWIN WEBSITE</h1>
+
+<h2>Cyber Security </h2>
+
+<p>
+Cyber security is the practice of protecting systems, networks, and programs from digital attacks. These cyberattacks are usually aimed at accessing, changing, or destroying sensitive information; extorting money from users; or interrupting normal business processes. Implementing effective cybersecurity measures is particularly challenging today because there are more devices than people, and attackers are becoming more innovative.
+</p>
+
+<h3>AM STUDENT FROM KGISL UNIVERSITY</h3>
+
+<ul style="display:inline-block;text-align:left;">
+    <li>Protects personal information</li>
+    <li>Prevents cyber attacks</li>
+    <li>Secures online banking</li>
+    <li>Protects business data</li>
+    <li>Maintains privacy</li>
+</ul>
+
+<br><br>
+
+<img src="https://via.placeholder.com/450x220"
+alt="Cyber Security">
+
+<br><br>
+
+<button onclick="getLocation()">Get My Current Location</button>
+
+<div id="location">
+    <h3>Your Location</h3>
+    <p>Click the button to view your current location.</p>
+</div>
+
+<br>
+
+<a href="about.html">
+    <button>Learn More</button>
+</a>
+
+<script>
+
+function getLocation(){
+
+    if(navigator.geolocation){
+
+        navigator.geolocation.getCurrentPosition(showPosition,showError);
+
+    }else{
+
+        document.getElementById("location").innerHTML =
+        "Geolocation is not supported by this browser.";
+
+    }
+
+}
+
+function showPosition(position){
+
+    let lat = position.coords.latitude;
+    let lon = position.coords.longitude;
+
+    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`)
+    .then(response => response.json())
+    .then(data => {
+
+        document.getElementById("location").innerHTML =
+
+        "<h3>Your Current Location</h3>" +
+
+        "<b>Latitude:</b> " + lat +
+
+        "<br><b>Longitude:</b> " + lon +
+
+        "<br><br><b>Address:</b><br>" +
+
+        data.display_name;
+
+    });
+
+}
+
+function showError(error){
+
+    switch(error.code){
+
+        case error.PERMISSION_DENIED:
+
+        document.getElementById("location").innerHTML =
+        "Location permission denied.";
+
+        break;
+
+        case error.POSITION_UNAVAILABLE:
+
+        document.getElementById("location").innerHTML =
+        "Location unavailable.";
+
+        break;
+
+        case error.TIMEOUT:
+
+        document.getElementById("location").innerHTML =
+        "Request timed out.";
+
+        break;
+
+        default:
+
+        document.getElementById("location").innerHTML =
+        "Unknown error occurred.";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+<h3 id="datetime"></h3>
+
+<script>
+function updateTime(){
+    let now = new Date();
+    document.getElementById("datetime").innerHTML =
+        "Date & Time : " + now.toLocaleString();
+}
+setInterval(updateTime,1000);
+updateTime();
+</script>
+<button onclick="darkMode()">Dark Mode</button>
+
+<script>
+
+function darkMode(){
+
+document.body.classList.toggle("dark");
+
+}
+
+</script>
+
+<style>
+
+.dark{
+
+background:black;
+
+color:white;
+
+}
+
+</style>
